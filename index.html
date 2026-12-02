@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asher Minz (@ar.nobu) — Visual &amp; Video Editor Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-obsidian: #05040d;
+      --violet-glow: #9333ea;
+      --magenta-glow: #f43f5e;
+      --amber-glow: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #f8fafc;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 88% 8%, rgba(245, 158, 11, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 75% 28%, rgba(244, 63, 94, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 15% 20%, rgba(147, 51, 234, 0.28) 0%, transparent 52%),
+        radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.16) 0%, transparent 55%);
+    }
+
+    /* Volumetric Light Rays from Top-Right */
+    .volumetric-rays {
+      position: fixed;
+      top: -15%;
+      right: -10%;
+      width: 75vw;
+      height: 85vh;
+      pointer-events: none;
+      z-index: 0;
+      background: conic-gradient(
+        from 205deg at 88% 12%,
+        transparent 0deg,
+        rgba(245, 158, 11, 0.11) 14deg,
+        transparent 28deg,
+        rgba(244, 63, 94, 0.13) 44deg,
+        transparent 62deg,
+        rgba(168, 85, 247, 0.14) 80deg,
+        transparent 105deg
+      );
+      filter: blur(24px);
+    }
+
+    /* S-Curved Reference Glass Container */
+    .curved-hero-glass {
+      position: relative;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.085) 0%,
+        rgba(147, 51, 234, 0.06) 45%,
+        rgba(15, 12, 34, 0.48) 100%
+      );
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border-radius: 36px 96px 36px 36px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.65),
+        inset 0 1px 1px rgba(255, 255, 255, 0.42),
+        inset 0 -1px 1px rgba(244, 63, 94, 0.25),
+        0 0 45px rgba(147, 51, 234, 0.18);
+    }
+
+    .curved-hero-glass::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(
+        125deg,
+        rgba(255, 255, 255, 0.65) 0%,
+        rgba(245, 158, 11, 0.65) 32%,
+        rgba(244, 63, 94, 0.6) 65%,
+        rgba(147, 51, 234, 0.35) 100%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Multi-layered Deep Glass Cards */
+    .glass-card {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.07) 0%,
+        rgba(255, 255, 255, 0.02) 100%
+      );
+      backdrop-filter: blur(26px) saturate(175%);
+      -webkit-backdrop-filter: blur(26px) saturate(175%);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(245, 158, 11, 0.45);
+      box-shadow:
+        0 25px 60px rgba(147, 51, 234, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .glass-pill {
+      background: rgba(18, 14, 38, 0.62);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+
+    .btn-luxury {
+      background: linear-gradient(135deg, #9333ea 0%, #f43f5e 52%, #f59e0b 100%);
+      box-shadow: 0 10px 30px rgba(244, 63, 94, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: all 0.3s ease;
+    }
+
+    .btn-luxury:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 38px rgba(245, 158, 11, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    .text-gradient-luxury {
+      background: linear-gradient(120deg, #ffffff 10%, #fbbf24 50%, #fb7185 88%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Floating Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(1.5deg); }
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50% { opacity: 0.95; transform: scale(1.04); }
+    }
+
+    @keyframes shakePreview {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      20% { transform: translate(-6px, 4px) scale(1.06) rotate(-1.5deg); }
+      40% { transform: translate(6px, -4px) scale(1.08) rotate(1.5deg); }
+      60% { transform: translate(-4px, -3px) scale(1.05) rotate(-1deg); }
+      80% { transform: translate(4px, 3px) scale(1.03) rotate(1deg); }
+    }
+
+    .animate-float {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    .animate-ring {
+      animation: pulseRing 4s ease-in-out infinite;
+    }
+
+    .shake-active {
+      animation: shakePreview 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #05040d; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #9333ea, #f43f5e, #f59e0b);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-rose-500/30 selection:text-amber-200">
+  <!-- Volumetric Lighting Background -->
+  <div class="volumetric-rays"></div>
+
+  <!-- Ambient Floating Orbs -->
+  <div class="fixed top-24 left-10 w-72 h-72 rounded-full bg-purple-600/20 blur-[110px] pointer-events-none z-0"></div>
+  <div class="fixed bottom-16 right-12 w-80 h-80 rounded-full bg-amber-500/15 blur-[120px] pointer-events-none z-0"></div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-4 z-50 px-4 sm:px-8">
+    <nav class="max-w-6xl mx-auto glass-pill rounded-full px-5 py-3 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-full btn-luxury flex items-center justify-center font-display font-bold text-white text-sm shadow-lg">
+          AM
+        </div>
+        <div>
+          <span class="font-display font-bold tracking-tight text-white text-base">Asher Minz</span>
+          <span class="hidden sm:inline-block text-xs font-mono text-amber-300/90 ml-1.5">@ar.nobu</span>
+        </div>
+      </a>
+
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#home" class="hover:text-amber-300 transition">Home</a>
+        <a href="#edits" class="hover:text-amber-300 transition">Edits</a>
+        <a href="#assets" class="hover:text-amber-300 transition">Editing Assets</a>
+        <a href="#about" class="hover:text-amber-300 transition">About</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a
+          href="https://www.instagram.com/ar.nobu/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/15 border border-white/15 text-slate-200 transition"
+        >
+          <svg class="w-3.5 h-3.5 text-rose-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          @ar.nobu
+        </a>
+        <a href="#contact" class="btn-luxury px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-white">
+          Hire Me &rarr;
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION (Reference S-Curved Glass + Overlapping 3D Visual + Bottom Pill Bar) -->
+  <section id="home" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 pt-10 pb-16">
+    <div class="relative grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
+      <!-- Left Curved Glass Container -->
+      <div class="lg:col-span-8 curved-hero-glass p-7 sm:p-11 lg:pr-24 relative z-10">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-mono text-amber-300 mb-6">
+          <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+          <span>16 Y/O VISUAL &amp; VIDEO EDITOR • @AR.NOBU</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-white mb-5">
+          Cut. Velocity.<br />
+          <span class="text-gradient-luxury">Cinematic.</span>
+        </h1>
+
+        <p class="text-slate-300 text-sm sm:text-base max-w-lg leading-relaxed mb-7">
+          Main <strong class="text-white">Asher Minz</strong> hoon — high-retention Instagram Reels, smooth velocity edits, beat-synced transitions aur custom color grading se raw clips ko viral visual stories mein badalta hoon.
+        </p>
+
+        <!-- Primary & Reel Buttons -->
+        <div class="flex flex-wrap items-center gap-4 mb-9">
+          <a href="#edits" class="btn-luxury px-6 py-3 rounded-full font-semibold text-sm text-white inline-flex items-center gap-2">
+            Explore Edits <span>&rarr;</span>
+          </a>
+          <a
+            href="https://www.instagram.com/reel/DUZ0ebqgS3V/?hvrq=aWpveWNkNTEyNXRo"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 backdrop-blur-md font-semibold text-sm text-white inline-flex items-center gap-2.5 transition"
+          >
+            <span class="w-6 h-6 rounded-full bg-gradient-to-tr from-rose-500 to-amber-400 flex items-center justify-center text-[10px]">&#9654;</span>
+            Watch Featured Reel &#8599;
+          </a>
+        </div>
+
+        <!-- 3 Mini Feature Badges Inside Curved Glass -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-6 border-t border-white/15">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-purple-300 text-sm">
+              &#9889;
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white">Smooth Velocity</div>
+              <div class="text-[11px] text-slate-400">60fps Graph Twixtor</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-rose-500/20 border border-rose-400/30 flex items-center justify-center text-rose-300 text-sm">
+              &#127912;
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white">Custom LUTs &amp; SFX</div>
+              <div class="text-[11px] text-slate-400">Signature Color &amp; Bass</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-300 text-sm">
+              &#128640;
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white">Fast Delivery</div>
+              <div class="text-[11px] text-slate-400">24–48 Hr Turnaround</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right 3D Overlapping Visual Centerpiece (Holographic Cinema Lens + Timeline HUD) -->
+      <div id="hero-3d-stage" class="lg:col-span-4 lg:-ml-20 relative z-20 flex justify-center">
+        <div class="animate-float relative w-72 sm:w-80 h-80 sm:h-96 flex items-center justify-center">
+          <!-- Outer Glowing Aura -->
+          <div class="absolute inset-4 rounded-full bg-gradient-to-tr from-purple-600/40 via-rose-500/35 to-amber-400/40 blur-2xl animate-ring"></div>
+
+          <!-- Glass 3D Cinema Core Card -->
+          <div class="relative w-full h-full rounded-[32px] glass-card p-5 flex flex-col justify-between border border-white/30 overflow-hidden">
+            <div class="flex items-center justify-between text-[11px] font-mono text-slate-300">
+              <span class="px-2.5 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/40 text-rose-200">REC 4K 60FPS</span>
+              <span id="live-timecode" class="text-amber-300">00:00:14:22</span>
+            </div>
+
+            <!-- 3D Stylized Lens SVG -->
+            <div class="my-auto flex items-center justify-center relative">
+              <svg class="w-44 h-44 drop-shadow-[0_0_25px_rgba(244,63,94,0.5)]" viewBox="0 0 200 200" fill="none">
+                <defs>
+                  <linearGradient id="lensGrad" x1="0" y1="0" x2="200" y2="200">
+                    <stop offset="0%" stop-color="#a855f7" />
+                    <stop offset="50%" stop-color="#f43f5e" />
+                    <stop offset="100%" stop-color="#f59e0b" />
+                  </linearGradient>
+                  <radialGradient id="coreGlass" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.85" />
+                    <stop offset="45%" stop-color="#e11d48" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#090717" stop-opacity="0.95" />
+                  </radialGradient>
+                </defs>
+                <circle cx="100" cy="100" r="88" stroke="url(#lensGrad)" stroke-width="3" stroke-dasharray="14 8" />
+                <circle cx="100" cy="100" r="70" fill="url(#coreGlass)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" />
+                <circle cx="100" cy="100" r="44" stroke="#fbbf24" stroke-width="2" stroke-opacity="0.7" />
+                <circle cx="100" cy="100" r="22" fill="url(#lensGrad)" />
+                <ellipse cx="82" cy="78" rx="14" ry="7" transform="rotate(-30 82 78)" fill="white" fill-opacity="0.45" />
+              </svg>
+            </div>
+
+            <!-- Mini Timeline Track & Direct Reel Link -->
+            <div class="space-y-2.5">
+              <div class="space-y-1.5">
+                <div class="h-2 rounded-full bg-white/10 overflow-hidden flex gap-1 p-0.5">
+                  <div class="w-1/3 h-full rounded-full bg-purple-500"></div>
+                  <div class="w-1/2 h-full rounded-full bg-rose-500"></div>
+                  <div class="w-1/6 h-full rounded-full bg-amber-400"></div>
+                </div>
+                <div class="h-2 rounded-full bg-white/10 overflow-hidden flex gap-1 p-0.5">
+                  <div class="w-1/2 h-full rounded-full bg-amber-400/80"></div>
+                  <div class="w-1/3 h-full rounded-full bg-purple-400/80"></div>
+                </div>
+              </div>
+
+              <a
+                href="https://www.instagram.com/reel/DUZ0ebqgS3V/?hvrq=aWpveWNkNTEyNXRo"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-center text-xs font-semibold text-amber-200 block transition"
+              >
+                Open Reel on @ar.nobu &#8599;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Bottom Glass Stats Pill Bar (Matching Reference Image) -->
+    <div class="mt-8 glass-pill rounded-3xl sm:rounded-full px-6 py-5 grid grid-cols-2 md:grid-cols-4 gap-6 items-center">
+      <div class="flex items-center gap-3.5 justify-center md:justify-start">
+        <div class="w-11 h-11 rounded-2xl bg-purple-500/20 border border-purple-400/35 flex items-center justify-center text-purple-300 font-bold">
+          &#127916;
+        </div>
+        <div>
+          <div class="font-display text-xl sm:text-2xl font-bold text-white">150+</div>
+          <div class="text-xs text-slate-400">Edits Delivered</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3.5 justify-center md:justify-start">
+        <div class="w-11 h-11 rounded-2xl bg-rose-500/20 border border-rose-400/35 flex items-center justify-center text-rose-300 font-bold">
+          &#128293;
+        </div>
+        <div>
+          <div class="font-display text-xl sm:text-2xl font-bold text-white">2.5M+</div>
+          <div class="text-xs text-slate-400">Organic Reel Views</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3.5 justify-center md:justify-start">
+        <div class="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-400/35 flex items-center justify-center text-amber-300 font-bold">
+          &#128230;
+        </div>
+        <div>
+          <div class="font-display text-xl sm:text-2xl font-bold text-white">45+</div>
+          <div class="text-xs text-slate-400">Custom Editing Assets</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3.5 justify-center md:justify-start">
+        <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-400/35 flex items-center justify-center text-emerald-300 font-bold">
+          &#9733;
+        </div>
+        <div>
+          <div class="font-display text-xl sm:text-2xl font-bold text-white">4.9</div>
+          <div class="text-xs text-slate-400">Client Satisfaction</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED EDITS & PORTFOLIO SHOWCASE -->
+  <section id="edits" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 py-16 reveal">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Selected Works</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Featured Edits &amp; Reels</h2>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap gap-2" id="filter-buttons">
+        <button data-filter="all" class="filter-btn active px-4 py-1.5 rounded-full text-xs font-semibold btn-luxury text-white">All</button>
+        <button data-filter="reel" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/15 border border-white/15 text-slate-300 transition">Instagram Reels</button>
+        <button data-filter="velocity" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/15 border border-white/15 text-slate-300 transition">Velocity / AMV</button>
+        <button data-filter="color" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/15 border border-white/15 text-slate-300 transition">Color Grade</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid">
+      <!-- Card 1: Featured Instagram Reel -->
+      <div class="project-card glass-card rounded-3xl p-5 flex flex-col justify-between" data-category="reel velocity">
+        <div>
+          <div class="relative h-48 rounded-2xl overflow-hidden mb-4 bg-gradient-to-br from-purple-900 via-rose-800 to-amber-600 p-4 flex flex-col justify-between">
+            <div class="flex justify-between items-center">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-mono bg-black/50 backdrop-blur-md text-amber-300 border border-amber-400/30">
+                &#9733; FEATURED REEL
+              </span>
+              <span class="text-[11px] font-mono text-white/80">0:28</span>
+            </div>
+            <div class="my-auto text-center">
+              <div class="w-12 h-12 mx-auto rounded-full bg-white/20 backdrop-blur-md border border-white/40 flex items-center justify-center text-white text-lg shadow-lg">
+                &#9654;
+              </div>
+            </div>
+            <div class="text-[11px] font-mono text-white/90 truncate">@ar.nobu • Official Reel</div>
+          </div>
+
+          <h3 class="font-display text-lg font-bold text-white mb-1.5">Signature Velocity &amp; Beat Sync</h3>
+          <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            Smooth Twixtor speed-ramps, directional motion blur, custom bass-boosted SFX aur warm obsidian-amber color grade.
+          </p>
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-white/10">
+          <a
+            href="https://www.instagram.com/reel/DUZ0ebqgS3V/?hvrq=aWpveWNkNTEyNXRo"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs font-semibold text-amber-300 hover:text-amber-200 inline-flex items-center gap-1"
+          >
+            Watch on Instagram &#8599;
+          </a>
+          <button
+            onclick="openModal('Signature Velocity & Beat Sync', 'After Effects + Sapphire + RSMB', 'Custom Graph Velocity, Deep Bass Riser SFX, Obsidian-Amber LUT', 'https://www.instagram.com/reel/DUZ0ebqgS3V/?hvrq=aWpveWNkNTEyNXRo')"
+            class="text-xs px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition"
+          >
+            Breakdown
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="project-card glass-card rounded-3xl p-5 flex flex-col justify-between" data-category="velocity">
+        <div>
+          <div class="relative h-48 rounded-2xl overflow-hidden mb-4 bg-gradient-to-br from-indigo-950 via-purple-800 to-fuchsia-600 p-4 flex flex-col justify-between">
+            <div class="flex justify-between items-center">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-mono bg-black/50 backdrop-blur-md text-purple-200 border border-purple-400/30">
+                VELOCITY EDIT
+              </span>
+              <span class="text-[11px] font-mono text-white/80">0:22</span>
+            </div>
+            <div class="my-auto text-center">
+              <span class="font-display text-2xl font-bold tracking-wider text-white/90">HYPERFLOW</span>
+            </div>
+            <div class="text-[11px] font-mono text-white/80">60FPS Optical Flow</div>
+          </div>
+
+          <h3 class="font-display text-lg font-bold text-white mb-1.5">HyperFlow Car &amp; Action Cut</h3>
+          <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            Frame-blended speed ramps, whip-pan zoom transitions, aur lens-flare overlays jo har beat drop par hit karte hain.
+          </p>
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-white/10">
+          <span class="text-[11px] font-mono text-slate-400">AE • Premiere Pro</span>
+          <button
+            onclick="openModal('HyperFlow Car & Action Cut', 'After Effects 2026 + Twixtor Pro', 'Whip-Zoom Presets, Engine Rev & Whoosh SFX Pack, Neon Rim Glow', 'https://www.instagram.com/ar.nobu/')"
+            class="text-xs px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition"
+          >
+            Breakdown
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="project-card glass-card rounded-3xl p-5 flex flex-col justify-between" data-category="color reel">
+        <div>
+          <div class="relative h-48 rounded-2xl overflow-hidden mb-4 bg-gradient-to-br from-slate-900 via-rose-900 to-amber-500 p-4 flex flex-col justify-between">
+            <div class="flex justify-between items-center">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-mono bg-black/50 backdrop-blur-md text-rose-200 border border-rose-400/30">
+                COLOR &amp; VLOG
+              </span>
+              <span class="text-[11px] font-mono text-white/80">0:45</span>
+            </div>
+            <div class="my-auto text-center">
+              <span class="font-display text-2xl font-bold tracking-wider text-white/90">NOIR SUNSET</span>
+            </div>
+            <div class="text-[11px] font-mono text-white/80">10-Bit Halation Grade</div>
+          </div>
+
+          <h3 class="font-display text-lg font-bold text-white mb-1.5">Cinematic Lifestyle &amp; Creator Reel</h3>
+          <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            Clean dynamic captions, film grain, halation glow aur crisp vocal mastering high-retention storytelling ke liye.
+          </p>
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-white/10">
+          <span class="text-[11px] font-mono text-slate-400">DaVinci • CapCut Pro</span>
+          <button
+            onclick="openModal('Cinematic Lifestyle & Creator Reel', 'DaVinci Resolve Studio + After Effects', 'Kodak 2383 Film LUT, Clean Kinetic Typography, Ambient Foley SFX', 'https://www.instagram.com/ar.nobu/')"
+            class="text-xs px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition"
+          >
+            Breakdown
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE EDITING ASSETS LAB -->
+  <section id="assets" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 py-16 reveal">
+    <div class="mb-10">
+      <span class="text-xs font-mono uppercase tracking-widest text-rose-400">Editor's Arsenal</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Interactive Editing Assets</h2>
+      <p class="text-sm text-slate-300 mt-2 max-w-2xl">
+        Mere custom presets, LUTs aur sound design packs ko live test karein — wahi tools jo main apne edits mein use karta hoon.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+      <!-- Interactive LUT Color Grade Slider -->
+      <div class="glass-card rounded-3xl p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <span class="text-[11px] font-mono text-amber-300">LUT PACK VOL. 01</span>
+            <h3 class="font-display text-lg font-bold text-white">Obsidian-Amber Grade Preview</h3>
+          </div>
+          <span id="lut-percent" class="text-xs font-mono px-2.5 py-1 rounded-full bg-white/10 text-amber-300">75%</span>
+        </div>
+
+        <div class="relative h-44 rounded-2xl overflow-hidden mb-4 border border-white/15">
+          <!-- Graded Layer -->
+          <div
+            id="lut-graded-layer"
+            class="absolute inset-0 bg-gradient-to-tr from-purple-950 via-rose-700 to-amber-500 flex items-center justify-center transition-all"
+            style="filter: contrast(1.2) saturate(1.35);"
+          >
+            <div class="text-center px-4">
+              <div class="font-display font-bold text-xl text-white tracking-wide">AFTER: ASHER LUT</div>
+              <div class="text-xs text-amber-200 mt-1">Rich Shadows • Warm Highlights</div>
+            </div>
+          </div>
+          <!-- Raw Layer Clipped -->
+          <div
+            id="lut-raw-layer"
+            class="absolute inset-0 bg-gradient-to-tr from-slate-800 via-slate-600 to-slate-500 flex items-center justify-center border-r-2 border-amber-300"
+            style="width: 25%;"
+          >
+            <span class="text-[10px] font-mono bg-black/60 px-2 py-0.5 rounded text-slate-200">RAW LOG</span>
+          </div>
+        </div>
+
+        <input
+          type="range"
+          min="0"
+          max="100"
+          value="75"
+          id="lut-slider"
+          class="w-full accent-amber-400 cursor-pointer"
+        />
+      </div>
+
+      <!-- Interactive Shake & SFX Tester -->
+      <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <span class="text-[11px] font-mono text-rose-400">PRESET + SFX VAULT</span>
+              <h3 class="font-display text-lg font-bold text-white">Impact Shake &amp; Bass Drop</h3>
+            </div>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/30">.FFX / .XML</span>
+          </div>
+
+          <div id="shake-box" class="h-44 rounded-2xl bg-gradient-to-br from-purple-900/60 via-slate-900 to-rose-950/60 border border-white/15 flex flex-col items-center justify-center mb-4">
+            <div class="font-display text-2xl font-bold text-gradient-luxury">BEAT IMPACT</div>
+            <div class="text-xs font-mono text-slate-400 mt-1">Click button below to trigger shake</div>
+          </div>
+        </div>
+
+        <button
+          id="trigger-shake-btn"
+          class="w-full py-2.5 rounded-xl btn-luxury font-semibold text-xs sm:text-sm text-white"
+        >
+          &#9889; Trigger Impact Shake Preset
+        </button>
+      </div>
+    </div>
+
+    <!-- 3 Asset Pack Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+      <div class="glass-card rounded-2xl p-5">
+        <div class="text-amber-400 font-mono text-xs mb-1">01 / PRESETS</div>
+        <h4 class="font-display font-bold text-white text-base mb-1.5">Twixtor &amp; Graph Curves</h4>
+        <p class="text-xs text-slate-400 leading-relaxed">20+ pre-built speed-ramp graphs aur smooth zoom-in/out keyframes.</p>
+      </div>
+      <div class="glass-card rounded-2xl p-5">
+        <div class="text-rose-400 font-mono text-xs mb-1">02 / AUDIO</div>
+        <h4 class="font-display font-bold text-white text-base mb-1.5">Heavy Bass &amp; Risers SFX</h4>
+        <p class="text-xs text-slate-400 leading-relaxed">Crisp whooshes, sub-drops, camera shutters aur vinyl tape stops.</p>
+      </div>
+      <div class="glass-card rounded-2xl p-5">
+        <div class="text-purple-400 font-mono text-xs mb-1">03 / OVERLAYS</div>
+        <h4 class="font-display font-bold text-white text-base mb-1.5">4K Film Grain &amp; Flares</h4>
+        <p class="text-xs text-slate-400 leading-relaxed">ProRes 4K light leaks, CRT scanlines aur anamorphic lens flares.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT & CONTACT SECTION -->
+  <section id="about" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 py-16 reveal">
+    <div class="glass-card rounded-[32px] p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-4">
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-400">About The Editor</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
+          Asher Minz — Age 16
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          Main ek 16-year-old passionate video aur visual editor hoon. Mera focus fast-paced storytelling, rhythmic beat-syncing, aur clean glass-like visual polish par rehta hai jo viewers ko pehle 2 seconds mein hook kar le.
+        </p>
+
+        <!-- Software Stack Badges -->
+        <div class="flex flex-wrap gap-2.5 pt-2">
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-mono bg-purple-500/20 border border-purple-400/35 text-purple-200">After Effects</span>
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-mono bg-indigo-500/20 border border-indigo-400/35 text-indigo-200">Premiere Pro</span>
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-mono bg-rose-500/20 border border-rose-400/35 text-rose-200">DaVinci Resolve</span>
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-mono bg-amber-500/20 border border-amber-400/35 text-amber-200">CapCut Desktop</span>
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-mono bg-white/10 border border-white/20 text-slate-200">Photoshop</span>
+        </div>
+      </div>
+
+      <!-- Contact / DM Box -->
+      <div id="contact" class="lg:col-span-5 glass-pill rounded-3xl p-6 space-y-4">
+        <h3 class="font-display text-xl font-bold text-white">Let's Create Something Viral</h3>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Reels, YouTube edits, ya custom transitions ke liye directly Instagram par DM karein ya brief bhejein.
+        </p>
+
+        <a
+          href="https://www.instagram.com/ar.nobu/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full py-3 rounded-2xl btn-luxury font-semibold text-sm text-white flex items-center justify-center gap-2"
+        >
+          DM @ar.nobu on Instagram &#8599;
+        </a>
+
+        <form id="quick-brief-form" class="space-y-2.5 pt-2">
+          <input
+            type="text"
+            required
+            placeholder="Aapka Name / Handle"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400"
+          />
+          <input
+            type="text"
+            required
+            placeholder="Edit Type (Reel, Velocity, Promo...)"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400"
+          />
+          <button
+            type="submit"
+            class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold text-amber-200 transition"
+          >
+            Send Quick Project Brief
+          </button>
+          <p id="form-feedback" class="text-[11px] text-emerald-400 hidden text-center pt-1">
+            Brief ready! Ab Instagram @ar.nobu par connect karein.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 py-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+    <div>&copy; 2026 Asher Minz (<a href="https://www.instagram.com/ar.nobu/" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:underline">@ar.nobu</a>). All rights reserved.</div>
+    <div class="font-mono text-[11px]">Crafted with Glassmorphism &amp; 60FPS Precision</div>
+  </footer>
+
+  <!-- PROJECT BREAKDOWN MODAL -->
+  <div id="breakdown-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-md p-4">
+    <div class="glass-card rounded-3xl max-w-md w-full p-6 border border-white/25 relative">
+      <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm">&times;</button>
+      <span class="text-[10px] font-mono uppercase tracking-widest text-amber-400">Project Breakdown</span>
+      <h3 id="modal-title" class="font-display text-xl font-bold text-white mt-1 mb-3">Title</h3>
+      <div class="space-y-3 text-xs text-slate-300">
+        <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+          <div class="text-slate-400 mb-0.5">Software Stack</div>
+          <div id="modal-software" class="font-semibold text-white"></div>
+        </div>
+        <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+          <div class="text-slate-400 mb-0.5">Editing Assets Used</div>
+          <div id="modal-assets" class="font-semibold text-rose-300"></div>
+        </div>
+      </div>
+      <a
+        id="modal-link"
+        href="https://www.instagram.com/ar.nobu/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-5 w-full py-2.5 rounded-xl btn-luxury font-semibold text-xs text-white block text-center"
+      >
+        Watch on Instagram &#8599;
+      </a>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE JAVASCRIPT -->
+  <script>
+    // Live Timecode Counter in Hero 3D Card
+    let frames = 22;
+    let seconds = 14;
+    setInterval(() => {
+      frames++;
+      if (frames >= 60) {
+        frames = 0;
+        seconds = (seconds + 1) % 60;
+      }
+      const fStr = String(frames).padStart(2, '0');
+      const sStr = String(seconds).padStart(2, '0');
+      const tc = document.getElementById('live-timecode');
+      if (tc) tc.textContent = `00:00:${sStr}:${fStr}`;
+    }, 1000 / 30);
+
+    // Subtle 3D Parallax on Hero Visual
+    const stage = document.getElementById('hero-3d-stage');
+    if (stage) {
+      window.addEventListener('mousemove', (e) => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 16;
+        const y = (e.clientY / window.innerHeight - 0.5) * 16;
+        stage.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      });
+    }
+
+    // Category Filter for Edits
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => {
+          b.classList.remove('btn-luxury', 'text-white');
+          b.classList.add('bg-white/5', 'text-slate-300');
+        });
+        btn.classList.add('btn-luxury', 'text-white');
+        btn.classList.remove('bg-white/5', 'text-slate-300');
+
+        const filter = btn.dataset.filter;
+        projectCards.forEach((card) => {
+          const cats = card.dataset.category;
+          if (filter === 'all' || cats.includes(filter)) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // LUT Before/After Slider
+    const lutSlider = document.getElementById('lut-slider');
+    const lutRawLayer = document.getElementById('lut-raw-layer');
+    const lutPercent = document.getElementById('lut-percent');
+    if (lutSlider) {
+      lutSlider.addEventListener('input', (e) => {
+        const val = e.target.value;
+        lutPercent.textContent = `${val}%`;
+        lutRawLayer.style.width = `${100 - val}%`;
+      });
+    }
+
+    // Impact Shake Trigger + Web Audio Sub-Drop Synth
+    const shakeBtn = document.getElementById('trigger-shake-btn');
+    const shakeBox = document.getElementById('shake-box');
+    if (shakeBtn && shakeBox) {
+      shakeBtn.addEventListener('click', () => {
+        shakeBox.classList.remove('shake-active');
+        void shakeBox.offsetWidth;
+        shakeBox.classList.add('shake-active');
+
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(140, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(38, ctx.currentTime + 0.35);
+          gain.gain.setValueAtTime(0.35, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.38);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.4);
+        } catch (err) {}
+      });
+    }
+
+    // Modal Controls
+    function openModal(title, software, assets, link) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-software').textContent = software;
+      document.getElementById('modal-assets').textContent = assets;
+      document.getElementById('modal-link').href = link;
+      const modal = document.getElementById('breakdown-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('breakdown-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Quick Brief Form Feedback
+    const briefForm = document.getElementById('quick-brief-form');
+    if (briefForm) {
+      briefForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('form-feedback').classList.remove('hidden');
+        briefForm.reset();
+      });
+    }
+
+    // Smooth Scroll Reveal Observer
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
